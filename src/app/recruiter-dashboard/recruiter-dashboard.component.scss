@@ -1,0 +1,188 @@
+/* Layout */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* 🔵 Sidebar */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #2c3e50, #1f2d3a);
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo / Title */
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+/* Sidebar buttons */
+.sidebar button {
+  margin: 8px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #34495e;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.sidebar button:hover {
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  transform: translateX(5px);
+}
+
+/* 🟢 Main Content */
+.main-content {
+  flex: 1;
+  padding: 25px;
+  background: #f5f7fb;
+  overflow-y: auto;
+}
+
+/* Titles */
+h1, h2 {
+  color: #2c3e50;
+}
+
+/* Input fields */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+/* Buttons */
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Post button */
+button:last-child {
+  background: linear-gradient(135deg, #007bff, #4f46e5);
+  color: white;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+button:last-child:hover {
+  background: linear-gradient(135deg, #0056b3, #4338ca);
+  transform: scale(1.05);
+}
+
+/* Skills chips */
+span {
+  display: inline-block;
+  background: #ecf0f1;
+  padding: 6px 10px;
+  margin: 5px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* Job Cards */
+.job-card {
+  background: white;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.job-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Stats */
+.main-content p {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+/* Empty message */
+.main-content div:empty::after {
+  content: "No data available";
+  color: #999;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .sidebar button {
+    flex: 1;
+    margin: 5px;
+    font-size: 12px;
+  }
+}
+.app-card {
+  background: #f9fafb;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+
+.actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.short-btn {
+  background: #2ecc71;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+}
+
+.reject-btn {
+  background: #e74c3c;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+}
+.sort-bar {
+  margin-bottom: 15px;
+}
+
+.sort-bar button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sort-bar button:hover {
+  background: #4338ca;
+}

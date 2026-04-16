@@ -1,0 +1,99 @@
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>{{currentRecruiter | uppercase}}</h2>
+
+    <button (click)="changeView('dashboard')">📊 Dashboard</button>
+    <button (click)="changeView('post')">➕ Post Job</button>
+    <button (click)="changeView('jobs')">📋 All Jobs</button>
+    <button (click)="changeView('applicants')">👥 Applicants</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- ================= DASHBOARD ================= -->
+    <div *ngIf="currentView === 'dashboard'">
+      <h1>Welcome {{currentRecruiter}}</h1>
+
+      <p>Total Jobs: {{jobs.length}}</p>
+      <p>Total Applicants: {{applicants.length}}</p>
+    </div>
+
+    <!-- ================= POST JOB ================= -->
+    <div *ngIf="currentView === 'post'">
+      <h2>Post Job</h2>
+
+      <input [(ngModel)]="title" placeholder="Job Title">
+      <textarea [(ngModel)]="description" placeholder="Description"></textarea>
+
+      <input [(ngModel)]="skillInput" placeholder="Skill">
+      <button (click)="addSkill()">Add Skill</button>
+
+      <div class="skills-list">
+        <span *ngFor="let s of skills; let i = index" class="skill-chip">
+          {{s}}
+          <button (click)="removeSkill(i)">❌</button>
+        </span>
+      </div>
+
+      <button class="primary-btn" (click)="postJob()">Post Job</button>
+    </div>
+
+    <!-- ================= ALL JOBS ================= -->
+    <div *ngIf="currentView === 'jobs'">
+      <h2>Your Jobs</h2>
+
+      <div *ngFor="let job of jobs" class="job-card">
+        <h3>{{job.title}}</h3>
+        <p>{{job.description}}</p>
+      </div>
+    </div>
+
+    <!-- ================= APPLICANTS ================= -->
+    <div *ngIf="currentView === 'applicants'">
+
+      <h2>👥 Applicants</h2>
+
+      <!-- 🔥 SORT BAR -->
+      <div class="sort-bar">
+        <label>Sort By:</label>
+
+        <button (click)="sortApplicants('date')">📅 Date</button>
+        <button (click)="sortApplicants('name')">👤 Name</button>
+        <button (click)="sortApplicants('status')">📊 Status</button>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div *ngIf="applicants.length === 0">
+        No applicants yet
+      </div>
+
+      <!-- APPLICANT LIST -->
+      <div *ngFor="let app of applicants; let i = index" class="app-card">
+
+        <h3>{{app.jobTitle}}</h3>
+
+        <p><b>Name:</b> {{app.name}}</p>
+        <p><b>Email:</b> {{app.email}}</p>
+        <p><b>Status:</b> {{app.status}}</p>
+        <p><b>Resume:</b> {{app.resumeName}}</p>
+
+        <div class="actions">
+          <button (click)="updateStatus(i, 'Shortlisted')" class="short-btn">
+            Shortlist
+          </button>
+
+          <button (click)="updateStatus(i, 'Rejected')" class="reject-btn">
+            Reject
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

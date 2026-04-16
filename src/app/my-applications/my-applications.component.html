@@ -1,0 +1,31 @@
+<div class="container">
+
+  <h1>📄 My Applications</h1>
+
+  <div *ngIf="applications.length === 0" class="empty">
+    No applications yet 😔
+  </div>
+
+  <div *ngFor="let app of applications" class="app-card">
+
+    <h2>{{app.jobTitle}}</h2>
+
+    <p><b>Company:</b> {{app.company}}</p>
+    <p><b>Email:</b> {{app.email}}</p>
+    <p><b>Applied On:</b> {{app.date}}</p>
+
+    <!-- 🔥 STATUS BADGE -->
+    <span 
+      class="status"
+      [ngClass]="{
+        'applied': app.status === 'Applied',
+        'shortlisted': app.status === 'Shortlisted',
+        'rejected': app.status === 'Rejected'
+      }"
+    >
+      {{app.status}}
+    </span>
+
+  </div>
+
+</div>

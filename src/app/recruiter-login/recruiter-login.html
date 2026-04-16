@@ -1,0 +1,14 @@
+<div class="login-container">
+
+  <h1>🏢 Recruiter Login</h1>
+
+  <input [(ngModel)]="username" placeholder="Enter company name">
+
+  <button (click)="login()">Login</button>
+
+  <!-- 🔴 Error Message -->
+  <p *ngIf="errorMessage" class="error">
+    {{errorMessage}}
+  </p>
+
+</div>

@@ -1,0 +1,137 @@
+<div class="container">
+
+  <h1 class="title">🚀 Job Portal</h1>
+
+  <!-- 🎯 Selected Job -->
+  <div *ngIf="selectedJob" class="card">
+    <h2>🎯 {{mode === 'apply' ? 'Apply for' : 'ATS Check for'}}: {{selectedJob.title}}</h2>
+
+    <div class="skills">
+      <span class="skill-chip" *ngFor="let s of selectedJob.skills">
+        {{s}}
+      </span>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- 💼 APPLY MODE -->
+  <!-- ========================= -->
+  <div *ngIf="mode === 'apply'" class="card">
+
+  <h2>📩 Apply for Job</h2>
+
+  <input 
+    type="email"
+    [(ngModel)]="applicantEmail"
+    placeholder="Enter your email"
+  >
+
+  <!-- 🔥 NEW -->
+  <input type="file" accept=".pdf" (change)="onResumeSelected($event)">
+
+  <p *ngIf="resumeFile">📄 {{resumeFile.name}}</p>
+
+  <button class="primary-btn" (click)="applyJob()">
+    Apply Now
+  </button>
+
+</div>
+
+  <!-- ========================= -->
+  <!-- 🤖 ATS MODE -->
+  <!-- ========================= -->
+  <div *ngIf="mode === 'ats'" class="card upload-card">
+
+    <h2>Upload Resume (ATS Check)</h2>
+
+    <input type="file" accept=".pdf" (change)="onFileSelected($event)">
+
+    <!-- File name -->
+    <p *ngIf="selectedFile" class="file-name">
+      📄 {{selectedFile.name}}
+    </p>
+
+    <button class="primary-btn" (click)="uploadResume()">
+      Analyze Resume
+    </button>
+
+  </div>
+
+  <!-- ⏳ Loader -->
+  <div *ngIf="loading" class="loader">
+    ⏳ Analyzing your resume...
+  </div>
+
+  <!-- ========================= -->
+  <!-- 📊 RESULT (ATS ONLY) -->
+  <!-- ========================= -->
+  <div *ngIf="result && mode === 'ats'" class="card result-card">
+
+    <h2>📊 Analysis Result</h2>
+
+    <!-- Progress -->
+    <div class="progress-container">
+      <div 
+        class="progress-bar"
+        [style.width.%]="result.skillPercentage"
+        [ngClass]="{
+          'low': result.skillPercentage < 50,
+          'medium': result.skillPercentage >= 50 && result.skillPercentage < 80,
+          'high': result.skillPercentage >= 80
+        }">
+        {{result.skillPercentage}}%
+      </div>
+    </div>
+
+    <!-- Score -->
+    <p class="ats-score">
+      ATS Score:
+      <span 
+        [ngClass]="{
+          'low-text': result.atsScore < 5,
+          'medium-text': result.atsScore >= 5 && result.atsScore < 8,
+          'high-text': result.atsScore >= 8
+        }">
+        {{result.atsScore}} / 10
+      </span>
+    </p>
+
+    <!-- Matched -->
+    <h3>✅ Matched Skills</h3>
+    <div class="chip-container">
+      <span class="chip green" *ngFor="let s of result.matchedSkills">
+        ✔ {{s}}
+      </span>
+    </div>
+
+    <!-- Missing -->
+    <h3>❌ Missing Skills</h3>
+    <div class="chip-container">
+      <span class="chip red" *ngFor="let s of result.missingSkills">
+        ✖ {{s}}
+      </span>
+    </div>
+
+    <!-- Suggestions -->
+    <div *ngIf="result.suggestions?.length">
+      <h3>💡 Suggestions</h3>
+      <ul class="suggestions">
+        <li *ngFor="let s of result.suggestions">
+          {{s}}
+        </li>
+      </ul>
+    </div>
+
+    <!-- AI Feedback -->
+    <div *ngIf="result.aiFeedback?.length">
+      <h3>🤖 AI Feedback</h3>
+      <ul>
+        <li *ngFor="let s of result.aiFeedback">
+          {{s}}
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+</div>

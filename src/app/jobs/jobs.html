@@ -1,0 +1,52 @@
+<div class="jobs-container">
+
+  <h1>💼 Available Jobs</h1>
+
+  <!-- 🔍 SEARCH BAR -->
+  <input 
+    type="text"
+    placeholder="Search by title or skill..."
+    [(ngModel)]="searchText"
+    (input)="filterJobs()"
+    class="search-bar"
+  >
+
+  <div *ngIf="filteredJobs.length === 0">
+    No matching jobs found
+  </div>
+
+  <div class="job-card" *ngFor="let job of filteredJobs">
+
+    <!-- 🔽 Header -->
+    <div class="job-header" (click)="toggleJob(job)">
+      <h2>{{job.title}}</h2>
+      <span class="company">{{job.company | uppercase}}</span>
+    </div>
+
+    <!-- 🔽 Details -->
+    <div *ngIf="job.isOpen" class="job-details">
+
+      <p>{{job.description}}</p>
+
+      <div class="skills">
+        <span class="skill" *ngFor="let s of job.skills">
+          {{s}}
+        </span>
+      </div>
+
+      <!-- 🔥 ACTION BUTTONS -->
+      <div class="actions">
+        <button class="apply-btn" (click)="applyJob(job)">
+          Apply Now
+        </button>
+
+        <button class="ats-btn" (click)="checkATS(job)">
+          Check ATS
+        </button>
+      </div>
+
+    </div>
+
+  </div> <!-- ✅ job-card closed -->
+
+</div> <!-- ✅ container closed -->

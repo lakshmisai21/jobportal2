@@ -1,0 +1,28 @@
+.login-container {
+  max-width: 400px;
+  margin: 100px auto;
+  text-align: center;
+  font-family: 'Segoe UI';
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 20px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: linear-gradient(135deg, #4f46e5, #007bff);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.error {
+  color: red;
+  margin-top: 10px;
+  font-weight: 500;
+}

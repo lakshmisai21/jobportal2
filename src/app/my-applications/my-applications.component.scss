@@ -1,0 +1,61 @@
+.container {
+  max-width: 800px;
+  margin: auto;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.job-card {
+  background: white;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h1 {
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* Card */
+.app-card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Empty */
+.empty {
+  text-align: center;
+  color: #777;
+}
+
+/* 🔥 Status Badge */
+.status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+}
+
+/* Colors */
+.applied {
+  background: #f39c12;
+}
+
+.shortlisted {
+  background: #2ecc71;
+}
+
+.rejected {
+  background: #e74c3c;
+}
